@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('member_points', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->integer('points');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

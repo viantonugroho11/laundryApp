@@ -13,6 +13,17 @@ return new class extends Migration
     {
         Schema::create('laundry_packages', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->decimal('price', 10, 2);
+            $table->text('description');
+            $table->string('image');
+            $table->boolean('is_active')->default(true);
+            $table->string('slug')->unique();
+            $table->string('type');
+            $table->string('duration_value');
+            $table->string('duration_type');
+            $table->string('point_value');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')->constrained('orders');
+            $table->foreignId('user_id')->constrained('users');
+            $table->decimal('amount', 10, 2);
+            $table->string('status');
+            $table->string('payment_method');
+            
+            $table->string('proof_of_payment');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
