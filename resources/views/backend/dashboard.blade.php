@@ -15,8 +15,8 @@
 				<div class="card-body">
 					<div class="row no-gutters align-items-center">
 						<div class="col mr-2">
-							<div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Earnings (Monthly)</div>
-							<div class="h5 mb-0 font-weight-bold text-gray-800">$40,000</div>
+							<div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Transaksi (Bulanan)</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">{{ 'Rp ' . number_format($monthlyEarnings ?? 0, 0, ',', '.') }}</div>
 						</div>
 						<div class="col-auto">
 							<i class="fas fa-calendar fa-2x text-gray-300"></i>
@@ -30,8 +30,8 @@
 				<div class="card-body">
 					<div class="row no-gutters align-items-center">
 						<div class="col mr-2">
-							<div class="text-xs font-weight-bold text-success text-uppercase mb-1">Earnings (Annual)</div>
-							<div class="h5 mb-0 font-weight-bold text-gray-800">$215,000</div>
+							<div class="text-xs font-weight-bold text-success text-uppercase mb-1">Transaksi (Tahunan)</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">{{ 'Rp ' . number_format($annualEarnings ?? 0, 0, ',', '.') }}</div>
 						</div>
 						<div class="col-auto">
 							<i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
@@ -48,11 +48,11 @@
 							<div class="text-xs font-weight-bold text-info text-uppercase mb-1">Tasks</div>
 							<div class="row no-gutters align-items-center">
 								<div class="col-auto">
-									<div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">50%</div>
+									<div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{ $taskPercent ?? 0 }}%</div>
 								</div>
 								<div class="col">
 									<div class="progress progress-sm mr-2">
-										<div class="progress-bar bg-info" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+										<div class="progress-bar bg-info" role="progressbar" style="width: {{ $taskPercent ?? 0 }}%" aria-valuenow="{{ $taskPercent ?? 0 }}" aria-valuemin="0" aria-valuemax="100"></div>
 									</div>
 								</div>
 							</div>
@@ -70,7 +70,7 @@
 					<div class="row no-gutters align-items-center">
 						<div class="col mr-2">
 							<div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Requests</div>
-							<div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+							<div class="h5 mb-0 font-weight-bold text-gray-800">{{ $pendingCount ?? 0 }}</div>
 						</div>
 						<div class="col-auto">
 							<i class="fas fa-comments fa-2x text-gray-300"></i>
@@ -262,5 +262,85 @@
 		</div>
 	</div>
 @endsection
+
+@push('scripts')
+	<script src="{{ asset('backend/vendor/chart.js/Chart.min.js') }}"></script>
+	<script>
+		(function () {
+			"use strict";
+			var labels = @json($chartLabels ?? []);
+			var data = @json($chartData ?? []);
+			var ctx = document.getElementById('myAreaChart');
+			if (!ctx) return;
+			new Chart(ctx, {
+				type: 'line',
+				data: {
+					labels: labels,
+					datasets: [{
+						label: 'Pendapatan',
+						data: data,
+						backgroundColor: 'rgba(78, 115, 223, 0.05)',
+						borderColor: 'rgba(78, 115, 223, 1)',
+						pointRadius: 3,
+						pointBackgroundColor: 'rgba(78, 115, 223, 1)',
+						pointBorderColor: 'rgba(78, 115, 223, 1)',
+						pointHoverRadius: 3,
+						pointHoverBackgroundColor: 'rgba(78, 115, 223, 1)',
+						pointHoverBorderColor: 'rgba(78, 115, 223, 1)',
+						pointHitRadius: 10,
+						pointBorderWidth: 2,
+						fill: true,
+						tension: 0.3
+					}]
+				},
+				options: {
+					maintainAspectRatio: false,
+					layout: { padding: { left: 10, right: 25, top: 25, bottom: 0 }},
+					scales: {
+						x: {
+							grid: { display: false, drawBorder: false }
+						},
+						y: {
+							ticks: {
+								callback: function(value) {
+									try {
+										return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+									} catch (e) {
+										return 'Rp ' + (value || 0).toLocaleString('id-ID');
+									}
+								}
+							},
+							grid: { color: 'rgb(234, 236, 244)', zeroLineColor: 'rgb(234, 236, 244)', drawBorder: false, borderDash: [2], zeroLineBorderDash: [2] }
+						}
+					},
+					plugins: {
+						legend: { display: false },
+						tooltip: {
+							backgroundColor: 'rgb(255,255,255)',
+							bodyColor: '#858796',
+							titleMarginBottom: 10,
+							titleColor: '#6e707e',
+							titleFont: { size: 14 },
+							borderColor: '#dddfeb',
+							borderWidth: 1,
+							padding: 15,
+							displayColors: false,
+							callbacks: {
+								label: function(context) {
+									var value = context.parsed.y || 0;
+									try {
+										return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+									} catch (e) {
+										return 'Rp ' + (value || 0).toLocaleString('id-ID');
+									}
+								}
+							}
+						}
+					}
+				}
+			});
+		})();
+	</script>
+@endpush
 
 

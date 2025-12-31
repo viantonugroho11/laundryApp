@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderDetailController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\MemberPointController;
 use App\Http\Controllers\MemberPointHistoryController;
+use App\Http\Controllers\DashboardController;
 
 Route::view('/', 'frontend.home')->name('frontend.home');
 Route::view('/about', 'frontend.about')->name('frontend.about');
@@ -25,8 +26,8 @@ Route::get('/lang/{locale}', function (string $locale) {
 	return back();
 })->name('locale.switch');
 
-// Backend routes (views only for now)
-Route::view('/admin', 'backend.dashboard')->name('backend.dashboard');
+// Backend routes (dashboard)
+Route::get('/admin', [DashboardController::class, 'index'])->name('backend.dashboard');
 Route::view('/admin/login', 'backend.auth.login')->name('backend.login');
 Route::view('/admin/register', 'backend.auth.register')->name('backend.register');
 Route::view('/admin/blank', 'backend.blank')->name('backend.blank');

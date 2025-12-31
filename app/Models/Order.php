@@ -13,6 +13,7 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'status',
+			'deadline',
         'total_amount',
         'order_number',
     ];
