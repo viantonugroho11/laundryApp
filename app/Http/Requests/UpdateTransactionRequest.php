@@ -11,7 +11,7 @@ class UpdateTransactionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +21,13 @@ class UpdateTransactionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		return [
+			'order_id' => ['required', 'exists:orders,id'],
+			'user_id' => ['required', 'exists:users,id'],
+			'amount' => ['required', 'numeric', 'min:0'],
+			'status' => ['required', 'string', 'max:255'],
+			'payment_method' => ['required', 'string', 'max:255'],
+			'proof_of_payment' => ['required', 'string', 'max:255'],
+		];
     }
 }

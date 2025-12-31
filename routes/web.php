@@ -1,6 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaundryPackageController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderDetailController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\MemberPointController;
+use App\Http\Controllers\MemberPointHistoryController;
 
 Route::view('/', 'frontend.home')->name('frontend.home');
 Route::view('/about', 'frontend.about')->name('frontend.about');
@@ -25,3 +31,13 @@ Route::view('/admin/utilities/borders', 'backend.utilities.borders')->name('back
 Route::view('/admin/utilities/animations', 'backend.utilities.animations')->name('backend.utilities.animations');
 Route::view('/admin/utilities/other', 'backend.utilities.other')->name('backend.utilities.other');
 Route::view('/admin/forgot-password', 'backend.auth.forgot-password')->name('backend.forgot');
+
+// Backend resource routes (CRUD)
+Route::prefix('admin')->name('backend.')->group(function () {
+	Route::resource('laundry-packages', LaundryPackageController::class)->names('laundry-packages');
+	Route::resource('orders', OrderController::class)->names('orders');
+	Route::resource('order-details', OrderDetailController::class)->names('order-details');
+	Route::resource('transactions', TransactionController::class)->names('transactions');
+	Route::resource('member-points', MemberPointController::class)->names('member-points');
+	Route::resource('member-point-histories', MemberPointHistoryController::class)->names('member-point-histories');
+});

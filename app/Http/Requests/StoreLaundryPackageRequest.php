@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreLaundryPackageRequest extends FormRequest
 {
@@ -11,7 +12,7 @@ class StoreLaundryPackageRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +22,18 @@ class StoreLaundryPackageRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+      return [];
+		// return [
+		// 	'name' => ['required', 'string', 'max:255'],
+		// 	'price' => ['required', 'numeric', 'min:0'],
+		// 	'description' => ['required', 'string'],
+		// 	'image' => ['required', 'string', 'max:255'],
+		// 	'is_active' => ['sometimes', 'boolean'],
+		// 	'slug' => ['required', 'string', 'max:255', Rule::unique('laundry_packages', 'slug')],
+		// 	'type' => ['required', 'string', 'max:255'],
+		// 	'duration_value' => ['required', 'string', 'max:255'],
+		// 	'duration_type' => ['required', 'string', 'max:255'],
+		// 	'point_value' => ['required', 'string', 'max:255'],
+		// ];
     }
 }

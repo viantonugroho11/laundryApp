@@ -11,7 +11,7 @@ class UpdateOrderDetailRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +21,12 @@ class UpdateOrderDetailRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		return [
+			'order_id' => ['required', 'exists:orders,id'],
+			'laundry_package_id' => ['required', 'exists:laundry_packages,id'],
+			'quantity' => ['required', 'integer', 'min:1'],
+			'price' => ['required', 'numeric', 'min:0'],
+			'total_amount' => ['required', 'numeric', 'min:0'],
+		];
     }
 }

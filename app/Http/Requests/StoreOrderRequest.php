@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreOrderRequest extends FormRequest
 {
@@ -11,7 +12,7 @@ class StoreOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +22,11 @@ class StoreOrderRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		return [
+			'order_number' => ['required', 'string', 'max:255', Rule::unique('orders', 'order_number')],
+			'user_id' => ['required', 'exists:users,id'],
+			'status' => ['required', 'string', 'max:255'],
+			'total_amount' => ['required', 'numeric', 'min:0'],
+		];
     }
 }

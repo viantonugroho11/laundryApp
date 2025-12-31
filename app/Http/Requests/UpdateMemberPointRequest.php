@@ -11,7 +11,7 @@ class UpdateMemberPointRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +21,9 @@ class UpdateMemberPointRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		return [
+			'user_id' => ['required', 'exists:users,id'],
+			'points' => ['required', 'integer'],
+		];
     }
 }

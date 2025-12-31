@@ -11,7 +11,7 @@ class UpdateMemberPointHistoryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +21,11 @@ class UpdateMemberPointHistoryRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		return [
+			'member_point_id' => ['required', 'exists:member_points,id'],
+			'points' => ['required', 'integer'],
+			'type' => ['required', 'string', 'in:expire,redeem,add'],
+			'description' => ['required', 'string'],
+		];
     }
 }

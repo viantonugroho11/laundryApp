@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateOrderRequest extends FormRequest
 {
@@ -11,7 +12,7 @@ class UpdateOrderRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+		return true;
     }
 
     /**
@@ -21,8 +22,13 @@ class UpdateOrderRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+		$id = $this->route('order')?->id;
+
+		return [
+			'order_number' => ['required', 'string', 'max:255', Rule::unique('orders', 'order_number')->ignore($id)],
+			'user_id' => ['required', 'exists:users,id'],
+			'status' => ['required', 'string', 'max:255'],
+			'total_amount' => ['required', 'numeric', 'min:0'],
+		];
     }
 }
