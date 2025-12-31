@@ -27,6 +27,7 @@ class UpdateOrderRequest extends FormRequest
 			'details' => ['required', 'array', 'min:1'],
 			'details.*.laundry_package_id' => ['required', 'exists:laundry_packages,id'],
 			'details.*.quantity' => ['required', 'integer', 'min:1'],
+			'status' => ['required', 'string', 'in:pending,inprogress,waiting for pick up,success'],
 		];
     }
 }

@@ -14,12 +14,17 @@
 
 <div class="form-group">
 	<label>User</label>
-	<select name="user_id" class="form-control" required>
-		<option value="">-- Pilih --</option>
-		@foreach($users as $u)
-			<option value="{{ $u->id }}" {{ (int)old('user_id', $editing ? $order->user_id : 0) === $u->id ? 'selected' : '' }}>{{ $u->name }}</option>
-		@endforeach
-	</select>
+	@if($editing)
+		<input type="text" class="form-control" value="{{ $order->user->name }}" readonly>
+		<input type="hidden" name="user_id" value="{{ $order->user_id }}">
+	@else
+		<select name="user_id" class="form-control" required>
+			<option value="">-- Pilih --</option>
+			@foreach($users as $u)
+				<option value="{{ $u->id }}" {{ (int)old('user_id', $editing ? $order->user_id : 0) === $u->id ? 'selected' : '' }}>{{ $u->name }}</option>
+			@endforeach
+		</select>
+	@endif
 	@error('user_id')<small class="text-danger">{{ $message }}</small>@enderror
 </div>
 
@@ -70,6 +75,21 @@
 	</div>
 	<button type="button" id="add-detail-row" class="btn btn-sm btn-outline-primary">Tambah Item</button>
 </div>
+
+@if($editing)
+<div class="form-group">
+	<label>Status</label>
+	<select name="status" class="form-control" required>
+		@php($statuses = ['pending','inprogress','waiting for pick up','success'])
+		@foreach($statuses as $st)
+			<option value="{{ $st }}" {{ old('status', $order->status) === $st ? 'selected' : '' }}>
+				{{ ucfirst($st) }}
+			</option>
+		@endforeach
+	</select>
+	@error('status')<small class="text-danger">{{ $message }}</small>@enderror
+</div>
+@endif
 
 <div class="form-group">
 	<label>Total</label>

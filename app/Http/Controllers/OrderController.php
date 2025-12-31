@@ -117,7 +117,7 @@ class OrderController extends Controller
 		DB::transaction(function () use ($validated, $order) {
 			// Update basic order info
 			$order->update([
-				'user_id' => $validated['user_id'],
+				'status' => $validated['status'],
 			]);
 
 			// Rebuild details

@@ -9,6 +9,7 @@ use App\Http\Controllers\MemberPointController;
 use App\Http\Controllers\MemberPointHistoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
+use App\Models\SessionActivity;
 
 Route::view('/', 'frontend.home')->name('frontend.home');
 Route::view('/about', 'frontend.about')->name('frontend.about');
@@ -52,7 +53,7 @@ Route::view('/admin/utilities/other', 'backend.utilities.other')->name('backend.
 Route::view('/admin/forgot-password', 'backend.auth.forgot-password')->name('backend.forgot');
 
 // Backend resource routes (CRUD)
-Route::middleware(['auth', 'admin:admin'])->prefix('admin')->name('backend.')->group(function () {
+Route::middleware(['auth', 'admin:admin', \App\Http\Middleware\ActionSessionLogger::class])->prefix('admin')->name('backend.')->group(function () {
 	Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 	Route::resource('laundry-packages', LaundryPackageController::class)->names('laundry-packages');
 	Route::resource('orders', OrderController::class)->names('orders');
@@ -60,4 +61,19 @@ Route::middleware(['auth', 'admin:admin'])->prefix('admin')->name('backend.')->g
 	Route::resource('transactions', TransactionController::class)->names('transactions');
 	Route::resource('member-points', MemberPointController::class)->names('member-points');
 	Route::resource('member-point-histories', MemberPointHistoryController::class)->names('member-point-histories');
+
+	// Session actions viewer (JSON)
+	Route::get('session-details', function () {
+		$sessionId = session()->getId();
+		$actions = SessionActivity::where('session_id', $sessionId)
+			->latest()
+			->limit(100)
+			->get();
+
+		return response()->json([
+			'session_id' => $sessionId,
+			'count' => $actions->count(),
+			'actions' => $actions,
+		], 200, [], JSON_PRETTY_PRINT);
+	})->name('session-details');
 });
