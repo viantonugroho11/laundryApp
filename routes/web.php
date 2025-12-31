@@ -8,6 +8,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\MemberPointController;
 use App\Http\Controllers\MemberPointHistoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AuthController;
 
 Route::view('/', 'frontend.home')->name('frontend.home');
 Route::view('/about', 'frontend.about')->name('frontend.about');
@@ -16,6 +17,13 @@ Route::view('/blog', 'frontend.blog')->name('frontend.blog');
 Route::view('/blog/details', 'frontend.blog_details')->name('frontend.blog.details');
 Route::view('/contact', 'frontend.contact')->name('frontend.contact');
 Route::view('/elements', 'frontend.elements')->name('frontend.elements');
+
+// Frontend Auth
+Route::get('/login', [AuthController::class, 'showUserLogin'])->name('login.form');
+Route::post('/login', [AuthController::class, 'loginUser'])->name('login');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register.form');
+Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Locale switcher
 Route::get('/lang/{locale}', function (string $locale) {
@@ -27,8 +35,9 @@ Route::get('/lang/{locale}', function (string $locale) {
 })->name('locale.switch');
 
 // Backend routes (dashboard)
-Route::get('/admin', [DashboardController::class, 'index'])->name('backend.dashboard');
-Route::view('/admin/login', 'backend.auth.login')->name('backend.login');
+Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('backend.login');
+Route::post('/admin/login', [AuthController::class, 'loginAdmin'])->name('backend.login.post');
+// Optional admin register view (non-functional by default)
 Route::view('/admin/register', 'backend.auth.register')->name('backend.register');
 Route::view('/admin/blank', 'backend.blank')->name('backend.blank');
 Route::view('/admin/404', 'backend.errors.404')->name('backend.404');
@@ -43,7 +52,8 @@ Route::view('/admin/utilities/other', 'backend.utilities.other')->name('backend.
 Route::view('/admin/forgot-password', 'backend.auth.forgot-password')->name('backend.forgot');
 
 // Backend resource routes (CRUD)
-Route::prefix('admin')->name('backend.')->group(function () {
+Route::middleware(['auth', 'admin:admin'])->prefix('admin')->name('backend.')->group(function () {
+	Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 	Route::resource('laundry-packages', LaundryPackageController::class)->names('laundry-packages');
 	Route::resource('orders', OrderController::class)->names('orders');
 	Route::resource('order-details', OrderDetailController::class)->names('order-details');

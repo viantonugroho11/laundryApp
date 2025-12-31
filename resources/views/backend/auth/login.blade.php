@@ -15,29 +15,23 @@
 									<div class="text-center">
 										<h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
 									</div>
-									<form class="user">
+									<form class="user" action="{{ route('backend.login.post') }}" method="post">
+										@csrf
 										<div class="form-group">
-											<input type="email" class="form-control form-control-user" id="email" placeholder="Enter Email Address...">
+											<input type="email" class="form-control form-control-user" name="email" id="email" value="{{ old('email') }}" placeholder="Enter Email Address..." required>
+											@error('email')<small class="text-danger">{{ $message }}</small>@enderror
 										</div>
 										<div class="form-group">
-											<input type="password" class="form-control form-control-user" id="password" placeholder="Password">
+											<input type="password" class="form-control form-control-user" name="password" id="password" placeholder="Password" required>
+											@error('password')<small class="text-danger">{{ $message }}</small>@enderror
 										</div>
 										<div class="form-group">
 											<div class="custom-control custom-checkbox small">
-												<input type="checkbox" class="custom-control-input" id="remember">
+												<input type="checkbox" class="custom-control-input" name="remember" id="remember">
 												<label class="custom-control-label" for="remember">Remember Me</label>
 											</div>
 										</div>
-										<a href="{{ route('backend.dashboard') }}" class="btn btn-primary btn-user btn-block">
-											Login
-										</a>
-										<hr>
-										<a href="{{ route('backend.dashboard') }}" class="btn btn-google btn-user btn-block">
-											<i class="fab fa-google fa-fw"></i> Login with Google
-										</a>
-										<a href="{{ route('backend.dashboard') }}" class="btn btn-facebook btn-user btn-block">
-											<i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-										</a>
+										<button type="submit" class="btn btn-primary btn-user btn-block">Login</button>
 									</form>
 									<hr>
 									<div class="text-center">

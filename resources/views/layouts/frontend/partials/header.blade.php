@@ -27,7 +27,18 @@
 			</div>
 			<div class="header-right d-none d-lg-block">
 				<a href="#" class="header-btn1"><img src="{{ asset('frontend/assets/img/icon/call.png') }}" alt=""> (08) 728 256 266</a>
-				<a href="#" class="header-btn2">{{ __('frontend.cta.make_appointment') }}</a>
+				@guest
+					<a href="{{ route('login.form') }}" class="header-btn2">Login</a>
+					<a href="{{ route('register.form') }}" class="header-btn2" style="margin-left:12px;">Register</a>
+				@else
+					@if(auth()->user()->role === 'admin')
+						<a href="{{ route('backend.dashboard') }}" class="header-btn2">Admin</a>
+					@endif
+					<form action="{{ route('logout') }}" method="post" class="d-inline-block" style="margin-left:12px;">
+						@csrf
+						<button type="submit" class="header-btn2" style="border:none;background:transparent;padding:0;">Logout</button>
+					</form>
+				@endguest
 				<!-- <div class="d-inline-block" style="margin-left:12px;">
 					<a href="{{ route('locale.switch', 'en') }}">EN</a> |
 					<a href="{{ route('locale.switch', 'id') }}">ID</a>
