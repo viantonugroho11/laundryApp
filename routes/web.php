@@ -16,6 +16,15 @@ Route::view('/blog/details', 'frontend.blog_details')->name('frontend.blog.detai
 Route::view('/contact', 'frontend.contact')->name('frontend.contact');
 Route::view('/elements', 'frontend.elements')->name('frontend.elements');
 
+// Locale switcher
+Route::get('/lang/{locale}', function (string $locale) {
+	$available = ['en', 'id'];
+	if (in_array($locale, $available, true)) {
+		session(['locale' => $locale]);
+	}
+	return back();
+})->name('locale.switch');
+
 // Backend routes (views only for now)
 Route::view('/admin', 'backend.dashboard')->name('backend.dashboard');
 Route::view('/admin/login', 'backend.auth.login')->name('backend.login');

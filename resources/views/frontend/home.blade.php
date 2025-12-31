@@ -10,9 +10,9 @@
 					<div class="row">
 						<div class="col-xl-7 col-lg-9 col-md-10 col-sm-9">
 							<div class="hero__caption">
-								<h1 data-animation="fadeInLeft" data-delay="0.2s">Quality laundry service in your city</h1>
-								<p data-animation="fadeInLeft" data-delay="0.4s">We take care about cleenness of your cloth</p>
-								<a href="#" class="btn hero-btn" data-animation="fadeInLeft" data-delay="0.7s">Explore Services</a>
+								<h1 data-animation="fadeInLeft" data-delay="0.2s">{{ __('frontend.hero.title') }}</h1>
+								<p data-animation="fadeInLeft" data-delay="0.4s">{{ __('frontend.hero.subtitle') }}</p>
+								<a href="#" class="btn hero-btn" data-animation="fadeInLeft" data-delay="0.7s">{{ __('frontend.hero.explore_services') }}</a>
 							</div>
 						</div>
 					</div>
@@ -25,8 +25,8 @@
 			<div class="row justify-content-center">
 				<div class="col-xl-7 col-lg-8">
 					<div class="section-tittle text-center mb-55">
-						<span class="element">Our Process</span>
-						<h2>This is how we work</h2>
+						<span class="element">{{ __('frontend.process.title') }}</span>
+						<h2>{{ __('frontend.process.subtitle') }}</h2>
 					</div>
 				</div>
 			</div>
@@ -37,8 +37,8 @@
 							<img src="{{ asset('frontend/assets/img/icon/services-icon1.svg') }}" alt="">
 						</div>
 						<div class="cat-cap">
-							<h5><a href="{{ url('/services') }}">We collect your clothes</a></h5>
-							<p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+							<h5><a href="{{ url('/services') }}">{{ __('frontend.process.collect') }}</a></h5>
+							<p>{{ __('frontend.process.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -48,8 +48,8 @@
 							<img src="{{ asset('frontend/assets/img/icon/services-icon2.svg') }}" alt="">
 						</div>
 						<div class="cat-cap">
-							<h5><a href="{{ url('/services') }}">Wash your clothes</a></h5>
-							<p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+							<h5><a href="{{ url('/services') }}">{{ __('frontend.process.wash') }}</a></h5>
+							<p>{{ __('frontend.process.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -59,8 +59,8 @@
 							<img src="{{ asset('frontend/assets/img/icon/services-icon3.svg') }}" alt="">
 						</div>
 						<div class="cat-cap">
-							<h5><a href="{{ url('/services') }}">Get delivery</a></h5>
-							<p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
+							<h5><a href="{{ url('/services') }}">{{ __('frontend.process.delivery') }}</a></h5>
+							<p>{{ __('frontend.process.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -72,8 +72,8 @@
 			<div class="row justify-content-center">
 				<div class="col-xl-7 col-lg-8">
 					<div class="section-tittle text-center mb-55">
-						<span class="element">Services</span>
-						<h2>Services we offer</h2>
+						<span class="element">{{ __('frontend.services.title') }}</span>
+						<h2>{{ __('frontend.services.subtitle') }}</h2>
 					</div>
 				</div>
 			</div>
@@ -91,8 +91,8 @@
 								<img src="{{ asset('frontend/assets/img/icon/offers-icon1.png') }}" alt="">
 							</div>
 							<div class="cat-cap">
-								<h5><a href="{{ url('/services') }}">Cloth laundry</a></h5>
-								<p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
+								<h5><a href="{{ url('/services') }}">{{ __('frontend.services.cloth_laundry') }}</a></h5>
+								<p>{{ __('frontend.services.desc') }}</p>
 							</div>
 						</div>
 					</div>
@@ -105,8 +105,8 @@
 								<img src="{{ asset('frontend/assets/img/icon/offers-icon1.png') }}" alt="">
 							</div>
 							<div class="cat-cap">
-								<h5><a href="{{ url('/services') }}">Cloth ironing</a></h5>
-								<p>The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!!</p>
+								<h5><a href="{{ url('/services') }}">{{ __('frontend.services.cloth_ironing') }}</a></h5>
+								<p>{{ __('frontend.services.desc') }}</p>
 							</div>
 						</div>
 					</div>
@@ -125,12 +125,12 @@
 				<div class="row align-items-center justify-content-between">
 					<div class="col-xl-8 col-lg-9 col-md-7">
 						<div class="wantToWork-caption wantToWork-caption2">
-							<h2>Call us for a service</h2>
-							<p>We deliver the goods to the most complicated places on earth</p>
+							<h2>{{ __('frontend.cta2.title') }}</h2>
+							<p>{{ __('frontend.cta2.subtitle') }}</p>
 						</div>
 					</div>
 					<div class="col-xl-3 col-lg-3 col-md-5">
-						<a href="#" class="btn wantToWork-btn"><img src="{{ asset('frontend/assets/img/icon/call2.png') }}" alt=""> Learn More</a>
+						<a href="#" class="btn wantToWork-btn"><img src="{{ asset('frontend/assets/img/icon/call2.png') }}" alt=""> {{ __('frontend.cta.learn_more') }}</a>
 					</div>
 				</div>
 			</div>
@@ -200,8 +200,8 @@
 			<div class="row justify-content-center">
 				<div class="col-xl-7 col-lg-8">
 					<div class="section-tittle text-center mb-55">
-						<span class="element">Fun Fact</span>
-						<h2>Company achievement</h2>
+						<span class="element">{{ __('frontend.funfact.title') }}</span>
+						<h2>{{ __('frontend.funfact.subtitle') }}</h2>
 					</div>
 				</div>
 			</div>
@@ -210,7 +210,7 @@
 					<div class="single-cat text-center">
 						<div class="cat-cap">
 							<span>4000</span>
-							<p>The automated process starts as soon as your clothes go into the machine.</p>
+							<p>{{ __('frontend.funfact.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -218,7 +218,7 @@
 					<div class="single-cat text-center">
 						<div class="cat-cap">
 							<span>300+</span>
-							<p>The automated process starts as soon as your clothes go into the machine.</p>
+							<p>{{ __('frontend.funfact.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -226,7 +226,7 @@
 					<div class="single-cat text-center">
 						<div class="cat-cap">
 							<span>95%</span>
-							<p>The automated process starts as soon as your clothes go into the machine.</p>
+							<p>{{ __('frontend.funfact.desc') }}</p>
 						</div>
 					</div>
 				</div>
@@ -251,11 +251,11 @@
 				<div class="col-lg-4 col-md-12">
 					<div class="about-caption mb-50">
 						<div class="section-tittle mb-25">
-							<h2>About company</h2>
+							<h2>{{ __('frontend.about.title') }}</h2>
 						</div>
-						<p class="mb-20">The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
-						<p class="mb-30">The automated process starts as soon as your clothes go into the machine. The outcome is gleaming clothes!</p>
-						<a href="{{ url('/about') }}" class="btn">About Us</a>
+						<p class="mb-20">{{ __('frontend.about.desc1') }}</p>
+						<p class="mb-30">{{ __('frontend.about.desc2') }}</p>
+						<a href="{{ url('/about') }}" class="btn">{{ __('frontend.about.button') }}</a>
 					</div>
 				</div>
 			</div>
