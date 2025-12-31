@@ -9,4 +9,19 @@ class MemberPoint extends Model
 {
     /** @use HasFactory<\Database\Factories\MemberPointFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'points',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function memberPointHistories()
+    {
+        return $this->hasMany(MemberPointHistory::class);
+    }
 }

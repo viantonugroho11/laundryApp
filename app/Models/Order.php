@@ -9,4 +9,16 @@ class Order extends Model
 {
     /** @use HasFactory<\Database\Factories\OrderFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'status',
+        'total_amount',
+        'order_number',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

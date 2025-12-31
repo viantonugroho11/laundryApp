@@ -45,4 +45,24 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function memberPoint()
+    {
+        return $this->hasOne(MemberPoint::class);
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function memberPointHistories()
+    {
+        return $this->hasMany(MemberPointHistory::class);
+    }
 }

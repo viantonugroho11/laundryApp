@@ -9,4 +9,16 @@ class MemberPointHistory extends Model
 {
     /** @use HasFactory<\Database\Factories\MemberPointHistoryFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'member_point_id',
+        'points',
+        'type',
+        'description',
+    ];
+
+    public function memberPoint()
+    {
+        return $this->belongsTo(MemberPoint::class);
+    }
 }

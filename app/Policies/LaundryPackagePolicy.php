@@ -60,7 +60,7 @@ class LaundryPackagePolicy
      * Determine whether the user can permanently delete the model.
      */
     public function forceDelete(User $user, LaundryPackage $laundryPackage): bool
-    {
+    {       
         return false;
     }
 }
