@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('transactions', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('order_id')->constrained('orders');
-            $table->foreignId('user_id')->constrained('users');
+			$table->uuid('id')->primary();
+			$table->foreignUuid('order_id')->constrained('orders');
+			$table->foreignUuid('user_id')->constrained('users');
             $table->decimal('amount', 10, 2);
             $table->string('status');
             $table->string('payment_method');

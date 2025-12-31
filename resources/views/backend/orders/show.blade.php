@@ -26,6 +26,40 @@
 			<a href="{{ route('backend.orders.index') }}" class="btn btn-secondary">Kembali</a>
 		</div>
 	</div>
+
+	<div class="card shadow mb-4">
+		<div class="card-header py-3">
+			<h6 class="m-0 font-weight-bold text-primary">Detail Item Order</h6>
+		</div>
+		<div class="card-body">
+			<div class="table-responsive">
+				<table class="table table-bordered" width="100%" cellspacing="0">
+					<thead>
+						<tr>
+							<th>Paket</th>
+							<th>Qty</th>
+							<th>Harga</th>
+							<th>Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						@forelse($order->details as $detail)
+							<tr>
+								<td>{{ $detail->laundryPackage?->name }}</td>
+								<td>{{ $detail->quantity }}</td>
+								<td>{{ number_format($detail->price, 2) }}</td>
+								<td>{{ number_format($detail->total_amount, 2) }}</td>
+							</tr>
+						@empty
+							<tr>
+								<td colspan="4" class="text-center">Belum ada detail untuk order ini.</td>
+							</tr>
+						@endforelse
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
 @endsection
 
 

@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
+use App\Models\LaundryPackage;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -26,7 +29,8 @@ class OrderController extends Controller
 	public function create(): View
     {
 		$users = User::orderBy('name')->get();
-		return view('backend.orders.create', compact('users'));
+		$packages = LaundryPackage::orderBy('name')->get();
+		return view('backend.orders.create', compact('users', 'packages'));
     }
 
     /**
@@ -34,8 +38,49 @@ class OrderController extends Controller
      */
 	public function store(StoreOrderRequest $request): RedirectResponse
     {
-		$data = $request->validated();
-		Order::create($data);
+		$validated = $request->validated();
+
+		DB::transaction(function () use ($validated) {
+			// Generate unique order number: ORD-YYYYMMDD-XXXXXX
+			do {
+				$orderNumber = 'ORD-' . now()->format('Ymd') . '-' . Str::upper(Str::random(6));
+			} while (Order::where('order_number', $orderNumber)->exists());
+
+			// Create order with initial total 0 and default status
+			$order = Order::create([
+				'user_id' => $validated['user_id'],
+				'status' => 'pending',
+				'total_amount' => 0,
+				'order_number' => $orderNumber,
+			]);
+
+			// Prepare package price map
+			$packageIds = collect($validated['details'])->pluck('laundry_package_id')->all();
+			$packages = LaundryPackage::whereIn('id', $packageIds)->get()->keyBy('id');
+
+			$totalAmount = 0;
+
+			foreach ($validated['details'] as $detail) {
+				$package = $packages[$detail['laundry_package_id']] ?? null;
+				if (!$package) {
+					continue;
+				}
+				$quantity = (int) $detail['quantity'];
+				$price = (float) $package->price;
+				$lineTotal = $price * $quantity;
+
+				$order->details()->create([
+					'laundry_package_id' => $package->id,
+					'quantity' => $quantity,
+					'price' => $price,
+					'total_amount' => $lineTotal,
+				]);
+
+				$totalAmount += $lineTotal;
+			}
+
+			$order->update(['total_amount' => $totalAmount]);
+		});
 
 		return redirect()
 			->route('backend.orders.index')
@@ -47,7 +92,7 @@ class OrderController extends Controller
      */
 	public function show(Order $order): View
     {
-		$order->load('user');
+		$order->load(['user', 'details.laundryPackage']);
 		return view('backend.orders.show', compact('order'));
     }
 
@@ -57,7 +102,9 @@ class OrderController extends Controller
 	public function edit(Order $order): View
     {
 		$users = User::orderBy('name')->get();
-		return view('backend.orders.edit', compact('order', 'users'));
+		$packages = LaundryPackage::orderBy('name')->get();
+		$order->load('details.laundryPackage');
+		return view('backend.orders.edit', compact('order', 'users', 'packages'));
     }
 
     /**
@@ -65,7 +112,43 @@ class OrderController extends Controller
      */
 	public function update(UpdateOrderRequest $request, Order $order): RedirectResponse
     {
-		$order->update($request->validated());
+		$validated = $request->validated();
+
+		DB::transaction(function () use ($validated, $order) {
+			// Update basic order info
+			$order->update([
+				'user_id' => $validated['user_id'],
+			]);
+
+			// Rebuild details
+			$order->details()->delete();
+
+			$packageIds = collect($validated['details'])->pluck('laundry_package_id')->all();
+			$packages = LaundryPackage::whereIn('id', $packageIds)->get()->keyBy('id');
+
+			$totalAmount = 0;
+
+			foreach ($validated['details'] as $detail) {
+				$package = $packages[$detail['laundry_package_id']] ?? null;
+				if (!$package) {
+					continue;
+				}
+				$quantity = (int) $detail['quantity'];
+				$price = (float) $package->price;
+				$lineTotal = $price * $quantity;
+
+				$order->details()->create([
+					'laundry_package_id' => $package->id,
+					'quantity' => $quantity,
+					'price' => $price,
+					'total_amount' => $lineTotal,
+				]);
+
+				$totalAmount += $lineTotal;
+			}
+
+			$order->update(['total_amount' => $totalAmount]);
+		});
 
 		return redirect()
 			->route('backend.orders.index')

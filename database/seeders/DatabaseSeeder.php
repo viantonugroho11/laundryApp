@@ -15,13 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+		// Tambah beberapa user biasa
+		User::factory(10)->create();
         $this->call([
             AdminUserSeeder::class,
             LaundryPackageSeeder::class,
             OrderSeeder::class,
             OrderDetailSeeder::class,
             TransactionSeeder::class,
+			MemberPointSeeder::class,
+			MemberPointHistorySeeder::class,
         ]);
     }
 }

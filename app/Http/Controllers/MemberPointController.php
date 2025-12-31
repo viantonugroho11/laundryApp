@@ -46,7 +46,10 @@ class MemberPointController extends Controller
      */
 	public function show(MemberPoint $memberPoint): View
     {
-		$memberPoint->load('user');
+		$memberPoint->load([
+			'user',
+			'memberPointHistories' => fn ($query) => $query->latest(),
+		]);
 		return view('backend.member_points.show', compact('memberPoint'));
     }
 

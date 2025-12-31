@@ -23,10 +23,10 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
 		return [
-			'order_number' => ['required', 'string', 'max:255', Rule::unique('orders', 'order_number')],
 			'user_id' => ['required', 'exists:users,id'],
-			'status' => ['required', 'string', 'max:255'],
-			'total_amount' => ['required', 'numeric', 'min:0'],
+			'details' => ['required', 'array', 'min:1'],
+			'details.*.laundry_package_id' => ['required', 'exists:laundry_packages,id'],
+			'details.*.quantity' => ['required', 'integer', 'min:1'],
 		];
     }
 }

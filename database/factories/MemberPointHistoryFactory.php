@@ -17,7 +17,10 @@ class MemberPointHistoryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+			'member_point_id' => \App\Models\MemberPoint::factory(),
+			'points' => fake()->numberBetween(1, 200),
+			'type' => fake()->randomElement(['add', 'redeem', 'expire']),
+			'description' => fake()->sentence(),
         ];
     }
 }

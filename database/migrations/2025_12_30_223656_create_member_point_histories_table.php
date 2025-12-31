@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('member_point_histories', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('member_point_id')->constrained('member_points');
+			$table->uuid('id')->primary();
+			$table->foreignUuid('member_point_id')->constrained('member_points');
             $table->integer('points');
             $table->string('type'); // expire, redeem, add
             $table->string('description');

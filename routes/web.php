@@ -56,7 +56,7 @@ Route::middleware(['auth', 'admin:admin'])->prefix('admin')->name('backend.')->g
 	Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 	Route::resource('laundry-packages', LaundryPackageController::class)->names('laundry-packages');
 	Route::resource('orders', OrderController::class)->names('orders');
-	Route::resource('order-details', OrderDetailController::class)->names('order-details');
+	// Route::resource('order-details', OrderDetailController::class)->names('order-details');
 	Route::resource('transactions', TransactionController::class)->names('transactions');
 	Route::resource('member-points', MemberPointController::class)->names('member-points');
 	Route::resource('member-point-histories', MemberPointHistoryController::class)->names('member-point-histories');

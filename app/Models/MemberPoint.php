@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 class MemberPoint extends Model
 {
     /** @use HasFactory<\Database\Factories\MemberPointFactory> */
-    use HasFactory;
+	use HasFactory, HasUuids;
 
     protected $fillable = [
         'user_id',

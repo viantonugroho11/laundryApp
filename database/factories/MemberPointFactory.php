@@ -17,7 +17,8 @@ class MemberPointFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+			'user_id' => \App\Models\User::factory(),
+			'points' => fake()->numberBetween(0, 1000),
         ];
     }
 }

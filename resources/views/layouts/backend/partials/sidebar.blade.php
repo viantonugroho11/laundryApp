@@ -26,12 +26,6 @@
 			<span>Orders</span>
 		</a>
 	</li>
-	<li class="nav-item {{ request()->routeIs('backend.order-details.*') ? 'active' : '' }}">
-		<a class="nav-link" href="{{ route('backend.order-details.index') }}">
-			<i class="fas fa-fw fa-list"></i>
-			<span>Order Details</span>
-		</a>
-	</li>
 	<li class="nav-item {{ request()->routeIs('backend.transactions.*') ? 'active' : '' }}">
 		<a class="nav-link" href="{{ route('backend.transactions.index') }}">
 			<i class="fas fa-fw fa-exchange-alt"></i>
