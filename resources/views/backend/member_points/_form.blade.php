@@ -2,6 +2,16 @@
 
 @csrf
 
+@if($errors->any())
+<div class="alert alert-danger">
+	<ul class="mb-0">
+		@foreach($errors->all() as $error)
+			<li>{{ $error }}</li>
+		@endforeach
+	</ul>
+</div>
+@endif
+
 <div class="form-group">
 	<label>User</label>
 	<select name="user_id" class="form-control" required>

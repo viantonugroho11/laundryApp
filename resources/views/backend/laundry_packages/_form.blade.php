@@ -2,6 +2,16 @@
 
 @csrf
 
+@if($errors->any())
+<div class="alert alert-danger">
+	<ul class="mb-0">
+		@foreach($errors->all() as $error)
+			<li>{{ $error }}</li>
+		@endforeach
+	</ul>
+</div>
+@endif
+
 <div class="form-group">
 	<label>Nama</label>
 	<input type="text" name="name" class="form-control" value="{{ old('name', $editing ? $laundryPackage->name : '') }}" required>
