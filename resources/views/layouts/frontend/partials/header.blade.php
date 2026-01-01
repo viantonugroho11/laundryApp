@@ -20,16 +20,28 @@
 									</ul>
 								</li>
 								<li class="{{ request()->routeIs('frontend.contact') ? 'active' : '' }}"><a href="{{ route('frontend.contact') }}">{{ __('frontend.nav.contact') }}</a></li>
+								@guest
+									<li class="d-lg-none"><a href="{{ route('login.form') }}">Login</a></li>
+								@else
+									@if(auth()->user()->role === 'admin')
+										<li class="d-lg-none"><a href="{{ route('backend.dashboard') }}">Admin</a></li>
+									@endif
+									<li class="d-lg-none">
+										<a href="#" onclick="event.preventDefault(); document.getElementById('mobile-logout-form').submit();">Logout</a>
+										<form id="mobile-logout-form" action="{{ route('logout') }}" method="post" class="d-none">
+											@csrf
+										</form>
+									</li>
+								@endguest
 							</ul>
 						</nav>
 					</div>
 				</div>
 			</div>
 			<div class="header-right d-none d-lg-block">
-				<a href="#" class="header-btn1"><img src="{{ asset('frontend/assets/img/icon/call.png') }}" alt=""> (08) 728 256 266</a>
+				<a href="#" class="header-btn1"><img src="{{ asset('frontend/assets/img/icon/call.png') }}" alt=""> (089) 5702-645151</a>
 				@guest
 					<a href="{{ route('login.form') }}" class="header-btn2">Login</a>
-					<a href="{{ route('register.form') }}" class="header-btn2" style="margin-left:12px;">Register</a>
 				@else
 					@if(auth()->user()->role === 'admin')
 						<a href="{{ route('backend.dashboard') }}" class="header-btn2">Admin</a>
