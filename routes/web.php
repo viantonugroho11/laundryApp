@@ -35,6 +35,18 @@ Route::get('/lang/{locale}', function (string $locale) {
 	return back();
 })->name('locale.switch');
 
+// Frontend user area (authenticated, role user)
+Route::middleware(['auth', \App\Http\Middleware\EnsureUserHasRole::class . ':user'])->group(function () {
+	Route::view('/my-profile', 'frontend.profile')->name('frontend.profile');
+	Route::get('/my-orders', function () {
+		$orders = \App\Models\Order::with('details')
+			->where('user_id', auth()->id())
+			->latest()
+			->paginate(10);
+		return view('frontend.orders', compact('orders'));
+	})->name('frontend.orders');
+});
+
 // Backend routes (dashboard)
 Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('backend.login');
 Route::post('/admin/login', [AuthController::class, 'loginAdmin'])->name('backend.login.post');

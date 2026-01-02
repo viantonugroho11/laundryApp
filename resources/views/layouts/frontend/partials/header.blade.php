@@ -27,6 +27,13 @@
 										<li class="d-lg-none"><a href="{{ route('backend.dashboard') }}">Admin</a></li>
 									@endif
 									<li class="d-lg-none">
+										<a href="#">{{ auth()->user()->name }}</a>
+										<ul class="submenu">
+											<li><a href="{{ route('frontend.profile') }}">Profil Saya</a></li>
+											<li><a href="{{ route('frontend.orders') }}">Order Saya</a></li>
+										</ul>
+									</li>
+									<li class="d-lg-none">
 										<a href="#" onclick="event.preventDefault(); document.getElementById('mobile-logout-form').submit();">Logout</a>
 										<form id="mobile-logout-form" action="{{ route('logout') }}" method="post" class="d-none">
 											@csrf
@@ -46,10 +53,20 @@
 					@if(auth()->user()->role === 'admin')
 						<a href="{{ route('backend.dashboard') }}" class="header-btn2">Admin</a>
 					@endif
-					<form action="{{ route('logout') }}" method="post" class="d-inline-block" style="margin-left:12px;">
-						@csrf
-						<button type="submit" class="header-btn2" style="border:none;background:transparent;padding:0;">Logout</button>
-					</form>
+					<div class="btn-group" style="margin-left:12px;">
+						<button type="button" class="header-btn2 dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border:none;background:transparent;padding:0;">
+							{{ auth()->user()->name }}
+						</button>
+						<div class="dropdown-menu dropdown-menu-right">
+							<a class="dropdown-item" href="{{ route('frontend.profile') }}">Profil Saya</a>
+							<a class="dropdown-item" href="{{ route('frontend.orders') }}">Order Saya</a>
+							<div class="dropdown-divider"></div>
+							<form action="{{ route('logout') }}" method="post" class="px-3 m-0">
+								@csrf
+								<button type="submit" class="dropdown-item p-0" style="background:transparent;border:none;">Logout</button>
+							</form>
+						</div>
+					</div>
 				@endguest
 				<!-- <div class="d-inline-block" style="margin-left:12px;">
 					<a href="{{ route('locale.switch', 'en') }}">EN</a> |
