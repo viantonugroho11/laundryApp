@@ -5,6 +5,7 @@ use App\Http\Controllers\LaundryPackageController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderDetailController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\Frontend\UserOrderController;
 use App\Http\Controllers\MemberPointController;
 use App\Http\Controllers\MemberPointHistoryController;
 use App\Http\Controllers\DashboardController;
@@ -45,6 +46,10 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureUserHasRole::class . ':use
 			->paginate(10);
 		return view('frontend.orders', compact('orders'));
 	})->name('frontend.orders');
+	Route::get('/my-orders/new', [UserOrderController::class, 'create'])->name('frontend.orders.create');
+	Route::post('/my-orders', [UserOrderController::class, 'store'])->name('frontend.orders.store');
+	Route::get('/my-orders/{order}', [UserOrderController::class, 'show'])->name('frontend.orders.show');
+	Route::post('/my-orders/{order}/transactions', [UserOrderController::class, 'storeTransaction'])->name('frontend.orders.transaction.store');
 });
 
 // Backend routes (dashboard)
