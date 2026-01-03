@@ -23,6 +23,20 @@
 								@guest
 									<li class="d-lg-none"><a href="{{ route('login.form') }}">Login</a></li>
 								@else
+									<!-- {{-- Desktop: dropdown akun mengikuti struktur submenu seperti menu blog --}}
+									<li>
+										<a href="#">{{ auth()->user()->name }}</a>
+										<ul class="submenu">
+											<li><a href="{{ route('frontend.profile') }}">Profil Saya</a></li>
+											<li><a href="{{ route('frontend.orders') }}">Order Saya</a></li>
+											<li>
+												<a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-desktop').submit();">Logout</a>
+												<form id="logout-form-desktop" action="{{ route('logout') }}" method="post" class="d-none">
+													@csrf
+												</form>
+											</li>
+										</ul>
+									</li> -->
 									@if(auth()->user()->role === 'admin')
 										<li class="d-lg-none"><a href="{{ route('backend.dashboard') }}">Admin</a></li>
 									@endif
@@ -31,13 +45,13 @@
 										<ul class="submenu">
 											<li><a href="{{ route('frontend.profile') }}">Profil Saya</a></li>
 											<li><a href="{{ route('frontend.orders') }}">Order Saya</a></li>
+											<li>
+												<a href="#" onclick="event.preventDefault(); document.getElementById('mobile-logout-form').submit();">Logout</a>
+												<form id="mobile-logout-form" action="{{ route('logout') }}" method="post" class="d-none">
+													@csrf
+												</form>
+											</li>
 										</ul>
-									</li>
-									<li class="d-lg-none">
-										<a href="#" onclick="event.preventDefault(); document.getElementById('mobile-logout-form').submit();">Logout</a>
-										<form id="mobile-logout-form" action="{{ route('logout') }}" method="post" class="d-none">
-											@csrf
-										</form>
 									</li>
 								@endguest
 							</ul>
@@ -54,14 +68,17 @@
 						<a href="{{ route('backend.dashboard') }}" class="header-btn2">Admin</a>
 					@endif
 					<div class="btn-group" style="margin-left:12px;">
-						<button type="button" class="header-btn2 dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border:none;background:transparent;padding:0;">
+						<!-- <button type="button" class="header-btn2 dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
 							{{ auth()->user()->name }}
-						</button>
-						<div class="dropdown-menu dropdown-menu-right">
+						</button> -->
+						<div class="dropdown-toggle header-btn1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							{{ auth()->user()->name }}
+						</div>
+						<div class="dropdown-menu dropdown-menu-right navigation-menu">
 							<a class="dropdown-item" href="{{ route('frontend.profile') }}">Profil Saya</a>
 							<a class="dropdown-item" href="{{ route('frontend.orders') }}">Order Saya</a>
 							<div class="dropdown-divider"></div>
-							<form action="{{ route('logout') }}" method="post" class="px-3 m-0">
+							<form action="{{ route('logout') }}" method="post" class="px-3 m-0" id="header-right-logout-form">
 								@csrf
 								<button type="submit" class="dropdown-item p-0" style="background:transparent;border:none;">Logout</button>
 							</form>
